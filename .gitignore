@@ -1,0 +1,35 @@
+# --- Системні файли ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Кеш та налаштування IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Теки збірки та віртуальні середовища ---
+bin/
+build/
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+.ipynb_checkpoints/
+
+# --- Дані, що не є частиною коду ---
+*.txt
+!requirements.txt
+!CMakeLists.txt
+*.csv
+*.json
+*.log
+*.zip
+data/
+
+# --- Моделі нейромереж (завантажуються скриптами) ---
+*.caffemodel
+*.prototxt
