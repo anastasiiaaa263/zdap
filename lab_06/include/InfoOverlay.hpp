@@ -17,7 +17,8 @@ public:
 private:
     long long frames_ = 0;
     double fps_ = 0.0;
-    std::chrono::steady_clock::time_point last_ = std::chrono::steady_clock::now();
+    int windowFrames_ = 0;  // кадри в поточному вікні вимірювання FPS
+    std::chrono::steady_clock::time_point windowStart_ = std::chrono::steady_clock::now();
 };
 
 void drawTextBlock(cv::Mat& frame, const std::vector<std::string>& lines, cv::Point origin,

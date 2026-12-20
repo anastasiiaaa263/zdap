@@ -28,12 +28,14 @@ void drawTextBlock(cv::Mat& frame, const std::vector<std::string>& lines, cv::Po
 
 void InfoOverlay::tick() {
     ++frames_;
+    ++windowFrames_;
+    // FPS = кількість кадрів за останні ~0.5 с: коректно і при 200 FPS, і при 2 FPS.
     const auto now = std::chrono::steady_clock::now();
-    const double dt = std::chrono::duration<double>(now - last_).count();
-    last_ = now;
-    if (dt > 0) {
-        const double current = 1.0 / dt;
-        fps_ = fps_ == 0.0 ? current : fps_ * 0.9 + current * 0.1;  // експоненційне згладжування
+    const double elapsed = std::chrono::duration<double>(now - windowStart_).count();
+    if (elapsed >= 0.5) {
+        fps_ = windowFrames_ / elapsed;
+        windowFrames_ = 0;
+        windowStart_ = now;
     }
 }
 
